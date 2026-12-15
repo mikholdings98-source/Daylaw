@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>데이법률사무소 | 개인회생 · 파산 1:1 비밀 무료상담</title>
+<meta name="description" content="개인회생·파산 도산전문 강민성 대표변호사가 직접 검토합니다. 감당하기 힘든 빚 최대 90% 탕감, 추심·독촉 즉시 중단. 30초 무료 비밀상담 신청.">
+<meta name="theme-color" content="#070d1f">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+  <!-- ============================================================
+       Google Ads 전환 추적 (실제 전환 액션 연결 완료 · 2026-12-15)
+       · Google Ads 전환 ID: AW-18634445365
+       · 상담폼_제출  : AW-18634445365/XE42CO7W3MwdELWkzLVF
+       · 카톡상담_클릭: AW-18634445365/3HQmCPHW3MwdELWkzLVF
+       상담 접수 완료 시 trackLeadConversion(), 카톡 상담 버튼 클릭 시
+       trackKakaoConversion() 이 자동 실행됩니다.
+       ============================================================ -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18634445365"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'AW-18634445365');
+
+    window.GADS_CONVERSION_SEND_TO = 'AW-18634445365/XE42CO7W3MwdELWkzLVF';   // 상담폼_제출
+    window.GADS_KAKAO_SEND_TO = 'AW-18634445365/3HQmCPHW3MwdELWkzLVF';        // 카톡상담_클릭
+
+    function gadsConversion(sendTo, extra) {
+      if (!sendTo || typeof gtag !== 'function') return;
+      var params = { send_to: sendTo, value: 1.0, currency: 'KRW' };
+      if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) params[k] = extra[k]; } }
+      try { gtag('event', 'conversion', params); } catch (e) {}
+    }
+
+    /* ────────────────────────────────────────────────────────────
+       클릭ID(gclid/gbraid/wbraid) 수집 — 광고 클릭과 접수 리드를 이어
+       나중에 '상담완료·수임'을 오프라인 전환으로 올릴 수 있게 한다.
+       · URL에 클릭ID가 있으면 localStorage에 90일 보관(새 클릭이 오면 교체)
+       · 폼 payload에 gclid/gbraid/wbraid/lead_id를 함께 보낸다
+       · 같은 방문(탭)에서 같은 리드는 전환 1건으로 계산(중복 발화 차단)
+       ──────────────────────────────────────────────────────────── */
+    var DAY_CLICK_KEY = 'daylaw_click_id';
+    var DAY_CLICK_TTL = 90 * 24 * 60 * 60 * 1000;   // 90일
+    var DAY_LEAD_KEY = 'daylaw_lead_id';
+    var DAY_FIRED_PREFIX = 'daylaw_conv_fired:';
+
+    function dayCaptureClickId() {
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var gclid = sp.get('gclid') || '';
+        var gbraid = sp.get('gbraid') || '';
+        var wbraid = sp.get('wbraid') || '';
+        if (!gclid && !gbraid && !wbraid) return;   // 클릭ID가 없으면 기존 값 유지
+        window.localStorage.setItem(DAY_CLICK_KEY, JSON.stringify({
+          gclid: gclid, gbraid: gbraid, wbraid: wbraid, t: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function dayReadClickId() {
+      try {
+        var raw = window.localStorage.getItem(DAY_CLICK_KEY);
+        if (!raw) return null;
+        var d = JSON.parse(raw) || {};
+        if (!d.t || (Date.now() - d.t) > DAY_CLICK_TTL) { window.localStorage.removeItem(DAY_CLICK_KEY); return null; }
+        if (!d.gclid && !d.gbraid && !d.wbraid) return null;
+        return d;
+      } catch (e) { return null; }
+    }
+
+    function dayLeadId() {
+      var id = '';
+      try { id = window.sessionStorage.getItem(DAY_LEAD_KEY) || ''; } catch (e) {}
+      if (!id) {
+        id = 'lead_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        try { window.sessionStorage.setItem(DAY_LEAD_KEY, id); } catch (e) {}
+      }
+      return id;
+    }
+
+    function trackLeadConversion(leadId) {
+      var id = leadId || dayLeadId();
+      var firedKey = DAY_FIRED_PREFIX + id;
+      try { if (window.sessionStorage.getItem(firedKey) === '1') return; } catch (e) {}
+      gadsConversion(window.GADS_CONVERSION_SEND_TO, { transaction_id: id });
+      try { window.sessionStorage.setItem(firedKey, '1'); } catch (e) {}
+    }
+
+    dayCaptureClickId();
+
+    var __kakaoConversionSent = false;
+    function trackKakaoConversion() {
+      if (__kakaoConversionSent) return;
+      __kakaoConversionSent = true;
+      gadsConversion(window.GADS_KAKAO_SEND_TO, { transaction_id: 'kakao_' + Date.now() });
+    }
+
+    // 카카오톡 상담 버튼(pf.kakao.com) 클릭 시 전환 기록 — 페이지 이동은 그대로 진행
+    document.addEventListener('click', function (e) {
+      var el = e.target;
+      var link = (el && el.closest) ? el.closest('a[href*="pf.kakao.com"]') : null;
+      if (link) trackKakaoConversion();
+    }, true);
+  </script>
+
+<style>
+  /* Pretendard: 렌더 차단을 줄이기 위해 미디어 스왑 로드(로드 전에는 시스템 한글 폰트로 즉시 표시) */
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  body { background: #070d1f; color: #f8fafc; line-height: 1.5; -webkit-text-size-adjust: 100%; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 480px; margin: 0 auto; background: linear-gradient(180deg, #0b1530 0%, #070d1f 100%); min-height: 100vh; padding-bottom: 40px; }
+
+  /* ── 히어로 (압축: 417px → 약 300px) ── */
+  .hero { padding: 16px 20px 14px; background: radial-gradient(circle at top right, rgba(212,175,55,0.16), transparent 60%); border-bottom: 1px solid rgba(212,175,55,0.22); }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.45); color: #e9c97a; font-size: 11.5px; font-weight: 700; letter-spacing: 0.2px; margin-bottom: 9px; }
+  .hero-top { display: flex; align-items: center; gap: 12px; }
+  .hero-text h1 { font-size: 21px; font-weight: 800; line-height: 1.28; color: #ffffff; letter-spacing: -0.5px; }
+  .hero-text h1 span { color: #e9c97a; }
+  .hero-text p { font-size: 13px; color: #cbd5e1; margin-top: 5px; line-height: 1.45; }
+  .lawyer-img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #d4af37; flex-shrink: 0; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+  .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 11px; }
+  .trust-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 10px; padding: 7px 4px; text-align: center; font-size: 12px; font-weight: 600; color: #e2e8f0; line-height: 1.35; }
+  .trust-item strong { display: block; color: #e9c97a; font-size: 13px; margin-bottom: 1px; }
+
+  /* ── 등록증 카드 (슬림) ── */
+  .cert-card { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.45); text-decoration: none; }
+  .cert-thumb { width: 44px; height: 61px; object-fit: cover; border-radius: 5px; border: 1.5px solid #d4af37; background: #fff; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.35); }
+  .cert-text strong { display: block; color: #e9c97a; font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+  .cert-text span { display: block; color: #b6c2d2; font-size: 12px; margin-top: 2px; }
+
+  /* ── 폼 카드 ── */
+  .card { margin: 16px 18px 0; background: #ffffff; color: #0f172a; border-radius: 18px; padding: 20px 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.45); }
+  .card-title { font-size: 18px; font-weight: 800; color: #0b1530; text-align: center; }
+  .card-sub { font-size: 12.5px; color: #52627a; text-align: center; margin-top: 4px; margin-bottom: 16px; line-height: 1.5; }
+  .field { margin-bottom: 14px; }
+  .field label { display: flex; align-items: center; font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+  .field label .req { color: #dc2626; margin-left: 2px; }
+  .field label .opt { color: #64748b; font-weight: 600; font-size: 12px; margin-left: 6px; }
+  .field input:not([type="radio"]):not([type="checkbox"]) { width: 100%; height: 48px; padding: 0 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px; color: #0f172a; background: #f8fafc; outline: none; }
+  .field input::placeholder { color: #6b7a8f; }
+  .field input:focus { border-color: #1e3a8a; background: #fff; box-shadow: 0 0 0 3px rgba(30,58,138,0.15); }
+  .field input[aria-invalid="true"] { border-color: #dc2626; background: #fff5f5; }
+  .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .chip { padding: 12px 8px; border: 1.5px solid #cbd5e1; border-radius: 10px; text-align: center; font-size: 13px; font-weight: 600; color: #334155; background: #f8fafc; cursor: pointer; min-height: 44px; }
+  .chip.active { border-color: #0b1530; background: #0b1530; color: #e9c97a; }
+  .agree { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #475569; margin: 14px 0 4px; line-height: 1.45; }
+  .agree input { width: 20px; height: 20px; accent-color: #0b1530; flex-shrink: 0; }
+  .btn-submit { width: 100%; height: 54px; border: none; border-radius: 12px; background: linear-gradient(135deg, #0b1530 0%, #1e3a8a 100%); color: #f6e09e; font-size: 16.5px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(11,21,48,0.28); margin-top: 6px; }
+  .btn-submit:disabled { opacity: 0.6; cursor: default; }
+  .btn-kakao { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; margin-top: 10px; border-radius: 12px; background: #FEE500; color: #191919; font-size: 14.5px; font-weight: 700; text-decoration: none; }
+  .field-err { display: none; margin-top: 6px; color: #b91c1c; font-size: 12.5px; font-weight: 700; line-height: 1.4; }
+  .field-err.show { display: block; }
+  .form-error { display: none; margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; font-size: 13px; font-weight: 700; line-height: 1.45; }
+  .form-error.show { display: block; }
+  .hint { font-size: 12px; color: #64748b; margin-top: 6px; text-align: center; }
+
+  /* ── 성공 화면 ── */
+  .success { display: none; text-align: center; padding: 6px 0 2px; }
+  .success .check { width: 62px; height: 62px; margin: 0 auto 16px; border-radius: 50%; background: linear-gradient(135deg, #0b1530 0%, #1e3a8a 100%); color: #f6e09e; font-size: 30px; line-height: 62px; font-weight: 800; box-shadow: 0 10px 22px rgba(11,21,48,0.25); }
+  .success h3 { font-size: 19px; font-weight: 800; color: #0b1530; line-height: 1.42; }
+  .success p { font-size: 13px; color: #475569; margin-top: 10px; line-height: 1.65; }
+  .success .info { margin: 16px 0 6px; padding: 12px; border-radius: 10px; background: #f1f5f9; font-size: 12.5px; color: #334155; font-weight: 600; line-height: 1.6; }
+
+  /* ── 푸터 ── */
+  .footer { text-align: center; padding: 22px 20px 0; font-size: 12px; color: #94a3b8; line-height: 1.6; }
+
+  /* ── 모바일 하단 고정 CTA (첫 화면에서 바로 상담 신청·카톡) ── */
+  .mobile-bar { display: none; position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; z-index: 900; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(7,13,31,0.96); border-top: 1px solid rgba(212,175,55,0.35); box-shadow: 0 -8px 24px rgba(0,0,0,0.45); gap: 8px; align-items: center; backdrop-filter: blur(6px); }
+  .mobile-bar.show { display: flex; }
+  .mobile-bar .mb-kakao { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #FEE500; color: #191919; font-size: 22px; text-decoration: none; flex-shrink: 0; }
+  .mobile-bar .mb-main { flex: 1; height: 52px; border: none; border-radius: 12px; background: linear-gradient(135deg, #d4af37 0%, #e9c97a 100%); color: #0b1530; font-size: 16px; font-weight: 800; cursor: pointer; }
+
+  /* ── 등록증 모달 (원본은 열 때 로드) ── */
+  .cert-modal { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(3,7,18,0.88); padding: 22px 18px; overflow: auto; }
+  .cert-modal.open { display: flex; align-items: center; justify-content: center; }
+  .cert-modal-inner { max-width: 430px; width: 100%; text-align: center; }
+  .cert-modal-inner img { width: 100%; height: auto; border-radius: 10px; border: 2px solid #d4af37; background: #fff; }
+  .cert-modal-cap { color: #e2e8f0; font-size: 12.5px; margin-top: 12px; line-height: 1.6; }
+  .cert-modal-close { display: inline-block; margin-top: 14px; padding: 11px 20px; border-radius: 999px; background: #d4af37; color: #0b1530; font-size: 13px; font-weight: 800; cursor: pointer; border: none; }
+
+  a:focus-visible, button:focus-visible, .chip:focus-visible, input:focus-visible, .cert-card:focus-visible { outline: 3px solid #e9c97a; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+</style>
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" media="print" onload="this.media='all'">
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="badge">대한변협 인증 도산전문 (제2024-551호) · 데이법률사무소</div>
+    <div class="hero-top">
+      <div class="hero-text">
+        <h1>개인회생·파산,<br>감당하기 힘든 빚<br><span>최대 90%</span> 탕감</h1>
+        <p>강민성 대표변호사가 직접 검토하고<br>추심·독촉부터 즉시 멈춰드립니다.</p>
+      </div>
+      <img class="lawyer-img" src="data:image/jpeg;base64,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" width="72" height="72" alt="강민성 대표변호사">
+    </div>
+    <div class="trust-row">
+      <div class="trust-item"><strong>100% 비밀</strong>가족·직장 비공개</div>
+      <div class="trust-item"><strong>최대 90% 탕감</strong>이자 전액 면제</div>
+      <div class="trust-item"><strong>독촉 즉시 중단</strong>금지명령 신청</div>
+    </div>
+    <a class="cert-card" id="certOpen" href="#">
+      <img class="cert-thumb" src="data:image/jpeg;base64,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" width="44" height="61" alt="대한변협 도산 전문분야 등록증서">
+      <div class="cert-text">
+        <strong>대한변협 도산 전문분야 등록증 제2024-551호</strong>
+        <span>눌러서 크게 보기</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card-title">30초 무료 비밀상담 신청</div>
+    <div class="card-sub">개인회생·파산 무료 상담 · 상담 내용은 철저히 비밀이 보장되며 비용이 들지 않습니다.</div>
+
+    <form id="formArea" novalidate>
+
+    <div class="field">
+      <label for="nameInput">성함<span class="req" aria-hidden="true">*</span></label>
+      <input id="nameInput" name="name" type="text" placeholder="예: 홍길동" autocomplete="name" aria-required="true" aria-describedby="nameErr">
+      <div class="field-err" id="nameErr" role="alert"></div>
+    </div>
+    <div class="field">
+      <label for="phoneInput">연락처<span class="req" aria-hidden="true">*</span></label>
+      <input id="phoneInput" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" aria-required="true" aria-describedby="phoneErr">
+      <div class="field-err" id="phoneErr" role="alert"></div>
+    </div>
+    <div class="field">
+      <label id="debtLabel">현재 총 채무액<span class="opt">선택</span></label>
+      <div class="chips" id="debtChips" role="radiogroup" aria-labelledby="debtLabel">
+        <div class="chip" role="radio" aria-checked="false" tabindex="0">3천만 원 미만</div>
+        <div class="chip" role="radio" aria-checked="false" tabindex="0">3천만 ~ 1억 원</div>
+        <div class="chip" role="radio" aria-checked="false" tabindex="0">1억 ~ 3억 원</div>
+        <div class="chip" role="radio" aria-checked="false" tabindex="0">3억 원 이상</div>
+      </div>
+    </div>
+    <div class="field">
+      <label id="incomeLabel">현재 소득 형태<span class="opt">선택</span></label>
+      <div class="chips" id="incomeChips" role="radiogroup" aria-labelledby="incomeLabel">
+        <div class="chip" role="radio" aria-checked="false" tabindex="0">직장인 / 급여소득</div>
+        <div class="chip" role="radio" aria-checked="false" tabindex="0">자영업 / 사업소득</div>
+        <div class="chip" role="radio" aria-checked="false" tabindex="0">일용직 / 프리랜서</div>
+        <div class="chip" role="radio" aria-checked="false" tabindex="0">무직 / 기타</div>
+      </div>
+    </div>
+    <label class="agree" for="agreeInput">
+      <input id="agreeInput" name="agree" type="checkbox" checked>
+      <span>개인정보 수집 및 이용에 동의합니다 (상담 목적 외 미사용)</span>
+    </label>
+    <div class="field-err" id="agreeErr" role="alert"></div>
+    <div id="formError" class="form-error" role="alert"></div>
+    <button id="btnSubmit" type="submit" class="btn-submit">30초 무료 상담 신청 →</button>
+    <div class="hint">탕감 가능 금액은 접수 후 무료 상담에서 안내드립니다.</div>
+    <a class="btn-kakao" href="https://pf.kakao.com/_lZpFxj/chat" target="_blank" rel="noopener noreferrer">💬 카카오톡 1:1 비밀상담 바로가기</a>
+    </form><!-- /#formArea -->
+
+    <div id="successArea" class="success">
+      <div class="check">✓</div>
+      <h3>무료 비밀상담<br>접수가 완료되었습니다</h3>
+      <p>탕감 가능 금액은 접수 후 안내드립니다.<br>보내주신 상담 내용은 철저히 비밀 보장됩니다.<br>강민성 대표변호사가 직접 확인한 뒤<br>최대한 빠른 시간 안에 연락드리겠습니다.</p>
+      <div class="info">지금 바로 상담받고 싶으시다면<br>카카오톡 1:1 상담을 이용해 주세요.</div>
+      <a class="btn-kakao" href="https://pf.kakao.com/_lZpFxj/chat" target="_blank" rel="noopener noreferrer">💬 카카오톡 1:1 상담 바로가기</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    데이법률사무소 | 대표변호사 강민성 | 사업자등록번호 579-47-01193<br>
+    서울특별시 서초구 사임당로8길 16, 4층 (서초동, 성재빌딩)
+  </div>
+</div>
+
+<!-- 모바일 하단 고정 CTA -->
+<div class="mobile-bar" id="mobileBar">
+  <a class="mb-kakao" href="https://pf.kakao.com/_lZpFxj/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 1:1 비밀상담">💬</a>
+  <button class="mb-main" id="mbApply" type="button">30초 무료 상담 신청 →</button>
+</div>
+
+<div class="cert-modal" id="certModal">
+  <div class="cert-modal-inner">
+    <img id="certFull" data-src="assets/cert-2024-551.jpg" width="524" height="731" alt="대한변협 도산 전문분야 등록증서">
+    <div class="cert-modal-cap">대한변협 도산 전문분야 등록증 (제2024-551호)<br>성명 강민성 · 등록일 2024.9.2 · 대한변호사협회</div>
+    <button class="cert-modal-close" id="certClose" type="button">닫기</button>
+  </div>
+</div>
+<script>
+(function () {
+  var submitting = false;
+  function $(id) { return document.getElementById(id); }
+
+  /* ── 총 채무액 / 소득 형태 칩 (단일 선택 · 기본 선택 없음) ── */
+  function chipGroup(group) {
+    return group ? group.querySelectorAll('.chip') : [];
+  }
+  function selectChip(group, chip) {
+    var chips = chipGroup(group);
+    for (var k = 0; k < chips.length; k++) {
+      var on = chips[k] === chip;
+      chips[k].classList.toggle('active', on);
+      chips[k].setAttribute('aria-checked', on ? 'true' : 'false');
+      chips[k].tabIndex = on ? 0 : -1;
+    }
+    if (chip) chip.tabIndex = 0;
+  }
+  function bindChips() {
+    var groups = document.querySelectorAll('.chips');
+    for (var i = 0; i < groups.length; i++) {
+      (function (group) {
+        var chips = chipGroup(group);
+        for (var j = 0; j < chips.length; j++) {
+          (function (chip, idx) {
+            chip.addEventListener('click', function () { selectChip(group, chip); });
+            chip.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault(); selectChip(group, chip); return;
+              }
+              if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault(); var n = chips[(idx + 1) % chips.length]; selectChip(group, n); n.focus(); return;
+              }
+              if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault(); var p = chips[(idx - 1 + chips.length) % chips.length]; selectChip(group, p); p.focus(); return;
+              }
+            });
+          })(chips[j], j);
+        }
+      })(groups[i]);
+    }
+  }
+
+  function chipValue(groupId) {
+    var el = document.querySelector('#' + groupId + ' .chip.active');
+    return el ? el.textContent.replace(/ +/g, ' ').trim() : '';
+  }
+
+  /* ── 오류 표시: 필드별 인라인 + 한 번에 모두 ── */
+  function setFieldError(errId, inputEl, msg) {
+    var box = $(errId);
+    if (box) { box.textContent = msg || ''; box.classList.toggle('show', !!msg); }
+    if (inputEl) {
+      if (msg) inputEl.setAttribute('aria-invalid', 'true');
+      else inputEl.removeAttribute('aria-invalid');
+    }
+  }
+  function showFormError(msg) {
+    var box = $('formError');
+    if (!box) return;
+    box.textContent = msg || '';
+    box.classList.toggle('show', !!msg);
+  }
+  function clearErrors() {
+    setFieldError('nameErr', $('nameInput'), '');
+    setFieldError('phoneErr', $('phoneInput'), '');
+    setFieldError('agreeErr', $('agreeInput'), '');
+    showFormError('');
+  }
+
+  /* ── 연락처 정규화: +82 / 82 국가번호 허용, 하이픈·공백 허용 ── */
+  function normalizePhone(raw) {
+    var d = String(raw || '').replace(/[^0-9]/g, '');
+    if (/^82/.test(d) && d.length > 10) d = '0' + d.slice(2);   // +82 10-1234-5678 → 01012345678
+    if (/^0082/.test(d)) d = '0' + d.slice(4);
+    return d;
+  }
+
+  function trackConversion(leadId) {
+    if (typeof trackLeadConversion === 'function') {
+      try { trackLeadConversion(leadId); } catch (e) {}
+    }
+  }
+
+  function showSuccess() {
+    var form = $('formArea'), ok = $('successArea');
+    if (form) form.style.display = 'none';
+    if (ok) ok.style.display = 'block';
+    updateBar();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  function onFail() {
+    submitting = false;
+    var btn = $('btnSubmit');
+    if (btn) { btn.disabled = false; btn.innerHTML = '30초 무료 상담 신청 →'; }
+    showFormError('접수 중 문제가 발생했습니다. 잠시 후 다시 시도하시거나 카카오톡으로 문의해 주세요.');
+  }
+
+  function onSubmit(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (submitting) return;
+
+    var nameEl = $('nameInput'), phoneEl = $('phoneInput'), agreeEl = $('agreeInput');
+    var name = (nameEl.value || '').trim();
+    var phoneRaw = (phoneEl.value || '').trim();
+    var digits = normalizePhone(phoneRaw);
+
+    clearErrors();
+
+    var errors = [];
+    if (!name) errors.push([ 'nameErr', nameEl, '성함을 입력해 주세요.' ]);
+    if (!(digits.length >= 9 && digits.length <= 11)) {
+      errors.push([ 'phoneErr', phoneEl, '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)' ]);
+    }
+    if (!agreeEl.checked) errors.push([ 'agreeErr', agreeEl, '개인정보 수집 및 이용에 동의해 주세요.' ]);
+
+    if (errors.length) {
+      // 모든 오류를 한 번에 표시 — 스크롤 이동 없이 첫 오류 필드에만 포커스(키보드에 가려지지 않게)
+      for (var i = 0; i < errors.length; i++) setFieldError(errors[i][0], errors[i][1], errors[i][2]);
+      try { errors[0][1].focus({ preventScroll: true }); } catch (err) { try { errors[0][1].focus(); } catch (e2) {} }
+      return;
+    }
+
+    submitting = true;
+    var btn = $('btnSubmit');
+    btn.disabled = true;
+    btn.innerHTML = '접수 중입니다...';
+
+    var vid = window.__DAY_VIDEO_ID || '';
+    var clickId = (typeof dayReadClickId === 'function' ? dayReadClickId() : null) || {};
+    var leadId = (typeof dayLeadId === 'function' ? dayLeadId() : '');
+    var payload = {
+      name: name,
+      phone: phoneRaw,
+      debt: chipValue('debtChips'),
+      income: chipValue('incomeChips'),
+      memo: vid ? ('웹 랜딩 접수 | 영상: ' + vid) : '웹 랜딩 접수',
+      lead_id: leadId,
+      gclid: clickId.gclid || '',
+      gbraid: clickId.gbraid || '',
+      wbraid: clickId.wbraid || ''
+    };
+
+    var endpoint = 'stub200.json';
+    fetch(endpoint, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      submitting = false;
+      trackConversion(leadId);
+      showSuccess();
+    }).catch(function () {
+      onFail();
+    });
+  }
+
+  /* ── 하단 고정 CTA: 제출 버튼이 화면에 들어오면 숨김 ── */
+  var bar = $('mobileBar'), submitBtn = $('btnSubmit'), successArea = $('successArea');
+  var submitInView = false;
+  function updateBar() {
+    if (!bar) return;
+    var submitted = successArea && successArea.style.display === 'block';
+    bar.classList.toggle('show', !submitted && !submitInView);
+  }
+  function bindBar() {
+    if (!bar) return;
+    if ('IntersectionObserver' in window && submitBtn) {
+      var io = new IntersectionObserver(function (entries) {
+        submitInView = entries[0].isIntersecting;
+        updateBar();
+      }, { rootMargin: '0px 0px -20px 0px' });
+      io.observe(submitBtn);
+    } else {
+      window.addEventListener('scroll', function () {
+        if (!submitBtn) return;
+        var r = submitBtn.getBoundingClientRect();
+        submitInView = r.top < window.innerHeight && r.bottom > 0;
+        updateBar();
+      }, { passive: true });
+    }
+    var apply = $('mbApply');
+    if (apply) {
+      apply.addEventListener('click', function () {
+        var card = $('formArea');
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var nameEl = $('nameInput');
+        if (nameEl) setTimeout(function () { try { nameEl.focus({ preventScroll: true }); } catch (e) {} }, 260);
+      });
+    }
+    updateBar();
+  }
+
+  /* ── 등록증 모달 (원본 이미지는 열 때 1회 로드) ── */
+  var certOpen = $('certOpen'), certModal = $('certModal'), certClose = $('certClose'), certFull = $('certFull');
+  function openCert() {
+    if (!certModal) return;
+    if (certFull && !certFull.getAttribute('src')) {
+      certFull.setAttribute('src', certFull.getAttribute('data-src') || '');
+    }
+    certModal.classList.add('open');
+  }
+  function closeCert() { if (certModal) certModal.classList.remove('open'); }
+  if (certOpen) certOpen.addEventListener('click', function (e) { e.preventDefault(); openCert(); });
+  if (certClose) certClose.addEventListener('click', closeCert);
+  if (certModal) certModal.addEventListener('click', function (e) { if (e.target === certModal) closeCert(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCert(); });
+
+  bindChips();
+  bindBar();
+  var form = $('formArea');
+  if (form) form.addEventListener('submit', onSubmit);
+})();
+
+try {
+  var sp = new URLSearchParams(window.location.search);
+  window.__DAY_VIDEO_ID = sp.get('utm_content') || sp.get('video_id') || '';
+} catch (e) {}
+</script>
+</body>
+</html>
