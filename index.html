@@ -5,28 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>데이법률사무소 | 개인회생 · 파산 1:1 비밀 무료상담</title>
   <!-- ============================================================
-       Google Ads 전환 추적 (전환 ID만 넣으면 즉시 작동)
-       1) 아래 'AW-XXXXXXXXX' 를 실제 Google Ads 전환 ID로 바꿔 주세요.
-       2) 전환 라벨까지 받으시면 GADS_CONVERSION_SEND_TO 에
-          'AW-123456789/AbC-D_efG' 형식으로 넣어 주세요.
-       3) 상담 접수가 완료되면 trackLeadConversion() 이 자동 실행됩니다.
+       Google Ads 전환 추적 (실제 전환 액션 연결 완료 · 2026-12-15)
+       · Google Ads 전환 ID: AW-18634445365
+       · 상담폼_제출  : AW-18634445365/XE42CO7W3MwdELWkzLVF
+       · 카톡상담_클릭: AW-18634445365/3HQmCPHW3MwdELWkzLVF
+       상담 접수 완료 시 trackLeadConversion(), 카톡 상담 버튼 클릭 시
+       trackKakaoConversion() 이 자동 실행됩니다.
        ============================================================ -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXX"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18634445365"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
     gtag('js', new Date());
-    gtag('config', 'AW-XXXXXXXXX');
-    window.GADS_CONVERSION_SEND_TO = ''; // TODO: 'AW-XXXXXXXXX/전환라벨'
-    function trackLeadConversion() {
-      if (!window.GADS_CONVERSION_SEND_TO) return;
-      gtag('event', 'conversion', {
-        send_to: window.GADS_CONVERSION_SEND_TO,
-        value: 0,
-        currency: 'KRW',
-        transaction_id: 'lead_' + Date.now()
-      });
+    gtag('config', 'AW-18634445365');
+
+    window.GADS_CONVERSION_SEND_TO = 'AW-18634445365/XE42CO7W3MwdELWkzLVF';   // 상담폼_제출
+    window.GADS_KAKAO_SEND_TO = 'AW-18634445365/3HQmCPHW3MwdELWkzLVF';        // 카톡상담_클릭
+
+    function gadsConversion(sendTo, extra) {
+      if (!sendTo || typeof gtag !== 'function') return;
+      var params = { send_to: sendTo, value: 1.0, currency: 'KRW' };
+      if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) params[k] = extra[k]; } }
+      try { gtag('event', 'conversion', params); } catch (e) {}
     }
+
+    function trackLeadConversion() {
+      gadsConversion(window.GADS_CONVERSION_SEND_TO, { transaction_id: 'lead_' + Date.now() });
+    }
+
+    var __kakaoConversionSent = false;
+    function trackKakaoConversion() {
+      if (__kakaoConversionSent) return;
+      __kakaoConversionSent = true;
+      gadsConversion(window.GADS_KAKAO_SEND_TO, { transaction_id: 'kakao_' + Date.now() });
+    }
+
+    // 카카오톡 상담 버튼(pf.kakao.com) 클릭 시 전환 기록 — 페이지 이동은 그대로 진행
+    document.addEventListener('click', function (e) {
+      var el = e.target;
+      var link = (el && el.closest) ? el.closest('a[href*="pf.kakao.com"]') : null;
+      if (link) trackKakaoConversion();
+    }, true);
   </script>
 <style>
   @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
