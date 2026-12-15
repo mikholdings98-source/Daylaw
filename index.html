@@ -225,7 +225,7 @@
     <div class="card-title">30초 무료 비밀상담 신청</div>
     <div class="card-sub">상담 내용은 철저히 비밀 보장되며 비용이 들지 않습니다.</div>
 
-    <form id="formArea" novalidate>
+    <form id="formArea" method="post" novalidate>
 
     <div class="field">
       <label for="nameInput">성함<span class="req" aria-hidden="true">*</span></label>
@@ -256,7 +256,7 @@
       </div>
     </div>
     <label class="agree" for="agreeInput">
-      <input id="agreeInput" name="agree" type="checkbox">
+      <input id="agreeInput" name="agree" type="checkbox" required>
       <span>개인정보 수집 및 이용에 동의합니다 <span class="agree-note">(상담 목적 외 미사용)</span></span>
     </label>
     <div class="field-err" id="agreeErr" role="alert"></div>
