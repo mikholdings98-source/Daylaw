@@ -29,9 +29,61 @@
       try { gtag('event', 'conversion', params); } catch (e) {}
     }
 
-    function trackLeadConversion() {
-      gadsConversion(window.GADS_CONVERSION_SEND_TO, { transaction_id: 'lead_' + Date.now() });
+    /* ────────────────────────────────────────────────────────────
+       클릭ID(gclid/gbraid/wbraid) 수집 — 광고 클릭과 접수 리드를 이어
+       나중에 '상담완료·수임'을 오프라인 전환으로 올릴 수 있게 한다.
+       · URL에 클릭ID가 있으면 localStorage에 90일 보관(새 클릭이 오면 교체)
+       · 폼 payload에 gclid/gbraid/wbraid/lead_id를 함께 보낸다
+       · 같은 방문(탭)에서 같은 리드는 전환 1건으로 계산(중복 발화 차단)
+       ──────────────────────────────────────────────────────────── */
+    var DAY_CLICK_KEY = 'daylaw_click_id';
+    var DAY_CLICK_TTL = 90 * 24 * 60 * 60 * 1000;   // 90일
+    var DAY_LEAD_KEY = 'daylaw_lead_id';
+    var DAY_FIRED_PREFIX = 'daylaw_conv_fired:';
+
+    function dayCaptureClickId() {
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var gclid = sp.get('gclid') || '';
+        var gbraid = sp.get('gbraid') || '';
+        var wbraid = sp.get('wbraid') || '';
+        if (!gclid && !gbraid && !wbraid) return;   // 클릭ID가 없으면 기존 값 유지
+        window.localStorage.setItem(DAY_CLICK_KEY, JSON.stringify({
+          gclid: gclid, gbraid: gbraid, wbraid: wbraid, t: Date.now()
+        }));
+      } catch (e) {}
     }
+
+    function dayReadClickId() {
+      try {
+        var raw = window.localStorage.getItem(DAY_CLICK_KEY);
+        if (!raw) return null;
+        var d = JSON.parse(raw) || {};
+        if (!d.t || (Date.now() - d.t) > DAY_CLICK_TTL) { window.localStorage.removeItem(DAY_CLICK_KEY); return null; }
+        if (!d.gclid && !d.gbraid && !d.wbraid) return null;
+        return d;
+      } catch (e) { return null; }
+    }
+
+    function dayLeadId() {
+      var id = '';
+      try { id = window.sessionStorage.getItem(DAY_LEAD_KEY) || ''; } catch (e) {}
+      if (!id) {
+        id = 'lead_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+        try { window.sessionStorage.setItem(DAY_LEAD_KEY, id); } catch (e) {}
+      }
+      return id;
+    }
+
+    function trackLeadConversion(leadId) {
+      var id = leadId || dayLeadId();
+      var firedKey = DAY_FIRED_PREFIX + id;
+      try { if (window.sessionStorage.getItem(firedKey) === '1') return; } catch (e) {}
+      gadsConversion(window.GADS_CONVERSION_SEND_TO, { transaction_id: id });
+      try { window.sessionStorage.setItem(firedKey, '1'); } catch (e) {}
+    }
+
+    dayCaptureClickId();
 
     var __kakaoConversionSent = false;
     function trackKakaoConversion() {
@@ -219,9 +271,9 @@
     box.style.display = msg ? 'block' : 'none';
   }
 
-  function trackConversion() {
+  function trackConversion(leadId) {
     if (typeof trackLeadConversion === 'function') {
-      try { trackLeadConversion(); } catch (e) {}
+      try { trackLeadConversion(leadId); } catch (e) {}
     }
   }
 
@@ -258,12 +310,18 @@
     btn.innerHTML = '접수 중입니다...';
 
     var vid = window.__DAY_VIDEO_ID || '';
+    var clickId = (typeof dayReadClickId === 'function' ? dayReadClickId() : null) || {};
+    var leadId = (typeof dayLeadId === 'function' ? dayLeadId() : '');
     var payload = {
       name: name,
       phone: phone,
       debt: chipValue('debtChips'),
       income: chipValue('incomeChips'),
-      memo: vid ? ('웹 랜딩 접수 | 영상: ' + vid) : '웹 랜딩 접수'
+      memo: vid ? ('웹 랜딩 접수 | 영상: ' + vid) : '웹 랜딩 접수',
+      lead_id: leadId,
+      gclid: clickId.gclid || '',
+      gbraid: clickId.gbraid || '',
+      wbraid: clickId.wbraid || ''
     };
 
     var endpoint = 'https://script.google.com/macros/s/AKfycbxepNbEi1BKh3kWlRwenONOh3ahbpWd3P6U1aOeJQoycfoR37aIvv46lB3tIyYJ3e3N/exec';
@@ -274,7 +332,7 @@
       body: JSON.stringify(payload)
     }).then(function () {
       submitting = false;
-      trackConversion();
+      trackConversion(leadId);
       showSuccess();
     }).catch(function () {
       onFail();
