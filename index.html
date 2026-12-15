@@ -629,14 +629,32 @@
     });
   }
 
-  /* ── 하단 플로팅 바: 카톡 단독 CTA는 항상 노출(접수 완료 후에만 숨김) ── */
+  /* ── 하단 플로팅 바: 카톡 단독 CTA 상시 노출 ──
+     단, 카드 안의 카톡 버튼이 화면에 들어오면 같은 노란 CTA가 두 개 겹치지 않도록 잠시 내려간다.
+     접수 완료 후에는 숨김. */
   var bar = $('mobileBar'), successArea = $('successArea');
+  var inlineCtaInView = false;
   function updateBar() {
     if (!bar) return;
     var submitted = successArea && successArea.style.display === 'block';
-    bar.classList.toggle('show', !submitted);
+    bar.classList.toggle('show', !submitted && !inlineCtaInView);
   }
   function bindBar() {
+    var ctas = document.querySelectorAll('.card .btn-kakao');
+    if (bar && ctas.length && 'IntersectionObserver' in window) {
+      var vis = [];
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          vis[entries[i].target.getAttribute('data-cta-idx')] = entries[i].isIntersecting;
+        }
+        inlineCtaInView = vis.indexOf(true) !== -1;
+        updateBar();
+      }, { rootMargin: '0px 0px -96px 0px', threshold: 0.55 });
+      for (var i = 0; i < ctas.length; i++) {
+        ctas[i].setAttribute('data-cta-idx', i);
+        io.observe(ctas[i]);
+      }
+    }
     updateBar();
   }
 
