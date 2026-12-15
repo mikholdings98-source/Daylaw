@@ -107,7 +107,7 @@
 <style>
   /* Pretendard: 렌더 차단을 줄이기 위해 미디어 스왑 로드(로드 전에는 시스템 한글 폰트로 즉시 표시) */
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
-  body { background: #070d1f; color: #f8fafc; line-height: 1.5; -webkit-text-size-adjust: 100%; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  body { background: #070d1f; color: #f8fafc; line-height: 1.5; -webkit-text-size-adjust: 100%; word-break: keep-all; overflow-wrap: break-word; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   .wrap { max-width: 480px; margin: 0 auto; background: linear-gradient(180deg, #0b1530 0%, #070d1f 100%); min-height: 100vh; padding-bottom: 40px; }
 
   /* ── 히어로 (압축: 417px → 약 300px) ── */
@@ -167,7 +167,7 @@
   /* ── 모바일 하단 고정 CTA (첫 화면에서 바로 상담 신청·카톡) ── */
   .mobile-bar { display: none; position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; z-index: 900; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(7,13,31,0.96); border-top: 1px solid rgba(212,175,55,0.35); box-shadow: 0 -8px 24px rgba(0,0,0,0.45); gap: 8px; align-items: center; backdrop-filter: blur(6px); }
   .mobile-bar.show { display: flex; }
-  .mobile-bar .mb-kakao { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 12px; background: #FEE500; color: #191919; font-size: 22px; text-decoration: none; flex-shrink: 0; }
+  .mobile-bar .mb-kakao { display: flex; align-items: center; justify-content: center; width: 56px; height: 52px; border-radius: 12px; background: #FEE500; color: #191919; font-size: 14px; font-weight: 800; text-decoration: none; flex-shrink: 0; }
   .mobile-bar .mb-main { flex: 1; height: 52px; border: none; border-radius: 12px; background: linear-gradient(135deg, #d4af37 0%, #e9c97a 100%); color: #0b1530; font-size: 16px; font-weight: 800; cursor: pointer; }
 
   /* ── 등록증 모달 (원본은 열 때 로드) ── */
@@ -271,7 +271,7 @@
 
 <!-- 모바일 하단 고정 CTA -->
 <div class="mobile-bar" id="mobileBar">
-  <a class="mb-kakao" href="https://pf.kakao.com/_lZpFxj/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 1:1 비밀상담">💬</a>
+  <a class="mb-kakao" href="https://pf.kakao.com/_lZpFxj/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 1:1 비밀상담">카톡</a>
   <button class="mb-main" id="mbApply" type="button">30초 무료 상담 신청 →</button>
 </div>
 
@@ -356,9 +356,15 @@
   /* ── 연락처 정규화: +82 / 82 국가번호 허용, 하이픈·공백 허용 ── */
   function normalizePhone(raw) {
     var d = String(raw || '').replace(/[^0-9]/g, '');
-    if (/^82/.test(d) && d.length > 10) d = '0' + d.slice(2);   // +82 10-1234-5678 → 01012345678
     if (/^0082/.test(d)) d = '0' + d.slice(4);
+    else if (/^82/.test(d) && d.length > 10) d = '0' + d.slice(2);   // +82 10-1234-5678 → 01012345678
     return d;
+  }
+  /* DB에는 국내 표기로 저장 (+82로 들어와도 010-1234-5678 형태) */
+  function phoneForDb(digits, raw) {
+    if (digits.length === 11) return digits.slice(0, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7);
+    if (digits.length === 10) return digits.slice(0, 2) + '-' + digits.slice(2, 6) + '-' + digits.slice(6);
+    return raw;
   }
 
   function trackConversion(leadId) {
@@ -417,7 +423,7 @@
     var leadId = (typeof dayLeadId === 'function' ? dayLeadId() : '');
     var payload = {
       name: name,
-      phone: phoneRaw,
+      phone: phoneForDb(digits, phoneRaw),
       debt: chipValue('debtChips'),
       income: chipValue('incomeChips'),
       memo: vid ? ('웹 랜딩 접수 | 영상: ' + vid) : '웹 랜딩 접수',
