@@ -151,6 +151,7 @@
   .chip.active { border-color: #0b1530; background: #0b1530; color: #e9c97a; }
   .agree { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #475569; margin: 14px 0 4px; line-height: 1.45; }
   .agree input { width: 20px; height: 20px; accent-color: #0b1530; flex-shrink: 0; }
+  .agree .agree-note { white-space: nowrap; }
   .btn-submit { width: 100%; height: 54px; border: none; border-radius: 12px; background: linear-gradient(135deg, #0b1530 0%, #1e3a8a 100%); color: #f6e09e; font-size: 16.5px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(11,21,48,0.28); margin-top: 6px; }
   .btn-submit:disabled { opacity: 0.6; cursor: default; }
   .btn-kakao { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; margin-top: 10px; border-radius: 12px; background: #FEE500; color: #191919; font-size: 14.5px; font-weight: 700; text-decoration: none; }
@@ -177,7 +178,7 @@
   .mobile-bar .mb-main { flex: 1; height: 52px; border: none; border-radius: 12px; background: linear-gradient(135deg, #d4af37 0%, #e9c97a 100%); color: #0b1530; font-size: 16px; font-weight: 800; cursor: pointer; }
 
   /* ── 등록증 모달 (원본은 열 때 로드) ── */
-  .cert-modal { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(3,7,18,0.88); padding: 22px 18px; overflow: auto; }
+  .cert-modal { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(3,7,18,0.96); padding: 22px 18px; overflow: auto; }
   .cert-modal.open { display: flex; align-items: center; justify-content: center; }
   .cert-modal-inner { max-width: 430px; width: 100%; text-align: center; }
   .cert-modal-inner img { width: 100%; height: auto; border-radius: 10px; border: 2px solid #d4af37; background: #fff; }
@@ -251,7 +252,7 @@
     </div>
     <label class="agree" for="agreeInput">
       <input id="agreeInput" name="agree" type="checkbox">
-      <span>개인정보 수집 및 이용에 동의합니다 (상담 목적 외 미사용)</span>
+      <span>개인정보 수집 및 이용에 동의합니다 <span class="agree-note">(상담 목적 외 미사용)</span></span>
     </label>
     <div class="field-err" id="agreeErr" role="alert"></div>
     <div id="formError" class="form-error" role="alert"></div>
@@ -277,11 +278,11 @@
 
 <!-- 모바일 하단 고정 CTA -->
 <div class="mobile-bar" id="mobileBar">
-  <a class="mb-kakao" href="https://pf.kakao.com/_lZpFxj/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 1:1 비밀상담">카톡</a>
+  <a class="mb-kakao" href="https://pf.kakao.com/_lZpFxj/chat" target="_blank" rel="noopener noreferrer" aria-label="카톡 1:1 비밀상담">카톡</a>
   <button class="mb-main" id="mbApply" type="button">30초 무료 상담 신청</button>
 </div>
 
-<div class="cert-modal" id="certModal">
+<div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-label="대한변협 도산 전문분야 등록증서">
   <div class="cert-modal-inner">
     <img id="certFull" data-src="assets/cert-2024-551.jpg" width="524" height="731" alt="대한변협 도산 전문분야 등록증서">
     <div class="cert-modal-cap">대한변협 도산 전문분야 등록증 (제2024-551호)<br>성명 강민성 · 등록일 2024.9.2 · 대한변호사협회</div>
@@ -498,8 +499,13 @@
       certFull.setAttribute('src', certFull.getAttribute('data-src') || '');
     }
     certModal.classList.add('open');
+    if (certClose) { try { certClose.focus({ preventScroll: true }); } catch (e) {} }
   }
-  function closeCert() { if (certModal) certModal.classList.remove('open'); }
+  function closeCert() {
+    if (!certModal || !certModal.classList.contains('open')) return;
+    certModal.classList.remove('open');
+    if (certOpen) { try { certOpen.focus({ preventScroll: true }); } catch (e) {} }
+  }
   if (certOpen) certOpen.addEventListener('click', function (e) { e.preventDefault(); openCert(); });
   if (certClose) certClose.addEventListener('click', closeCert);
   if (certModal) certModal.addEventListener('click', function (e) { if (e.target === certModal) closeCert(); });
